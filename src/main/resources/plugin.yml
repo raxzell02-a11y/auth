@@ -1,0 +1,18 @@
+name: JavaCrackAuth
+version: 5.0.0
+main: id.server.auth.JavaCrackAuth
+api-version: '1.21'
+description: Standalone Auth Java Crack via chat (tanpa /login) dengan database SQLite & MySQL, deteksi Mojang API, auto-UUID baru untuk Premium, Bedrock Floodgate auto-login, blokir awalan titik, dan Anti-Bot.
+softdepend: [Floodgate]
+commands:
+  jcauth:
+    description: Command admin untuk mengelola password, database, dan status akun.
+    permission: jcauth.admin
+    usage: /jcauth <reset|setpass|unregister|setpremium|delpremium|info|reload> <player> [password]
+  gantipass:
+    description: Ganti password untuk pemain Java Crack.
+    usage: /gantipass <password_lama> <password_baru>
+permissions:
+  jcauth.admin:
+    description: Izin untuk menjalankan command admin JavaCrackAuth.
+    default: op

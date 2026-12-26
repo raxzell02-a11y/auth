@@ -1,0 +1,37 @@
+database:
+  # Pilihan: sqlite atau mysql
+  type: sqlite
+  sqlite:
+    file: database.db
+  mysql:
+    host: localhost
+    port: 3306
+    database: javrock_auth
+    username: root
+    password: ""
+    use-ssl: false
+
+settings:
+  login-timeout-seconds: 120 # 2 menit
+  max-attempts: 3
+  bedrock-prefix: "."
+  check-mojang-api: true
+  # Jika true, saat username yang sudah punya akun Crack dimasuki akun Premium (terverifikasi),
+  # plugin otomatis membuat UUID v4 baru (dari Mojang API) di database dan mengunci nama tersebut sebagai PREMIUM.
+  auto-upgrade-premium-uuid: true
+  # Jika true, akun yang sudah berstatus PREMIUM di database akan meng-kick koneksi offline (UUID v3)
+  kick-crack-if-premium: true
+  # Jika true, saat pemain pertama kali join dan namanya ADA di Mojang API, otomatis dianggap Premium
+  auto-trust-mojang-name: false
+  antibot:
+    enabled: true
+    max-joins-per-5s: 5
+    min-name-length: 3
+    max-name-length: 16
+
+messages:
+  kick-dot-prefix: "&cUsername tidak boleh diawali titik (.)!\n&7Awalan titik khusus untuk pemain Bedrock dari Geyser."
+  kick-premium-taken: "&cMaaf, username ini sudah digunakan oleh akun Java Premium!\n&7Silakan ganti username kamu untuk masuk."
+  kick-timeout: "&cWaktu login habis (2 menit)! Silakan masuk kembali."
+  kick-wrong-pass: "&cPassword salah! Silakan coba lagi."
+  kick-antibot: "&cTerdeteksi serangan bot! Silakan coba masuk beberapa saat lagi."
